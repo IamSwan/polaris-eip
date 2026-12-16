@@ -1,0 +1,39 @@
+diff --git a/Makefile b/Makefile
+index e18e93c..69055ec 100644
+--- a/Makefile
++++ b/Makefile
+@@ -66,6 +66,7 @@ check-cpu:
+ 		echo "CPU config is OK"; \
+ 	else \
+ 		echo "CPU config is BAD"; \
++		exit 1; \
+ 	fi
+ 
+ purge-download:
+diff --git a/docker/toolchain.dockerfile b/docker/toolchain.dockerfile
+index 5b83472..903d570 100644
+--- a/docker/toolchain.dockerfile
++++ b/docker/toolchain.dockerfile
+@@ -22,7 +22,9 @@ RUN sh rustup-init.sh -y --profile minimal \
+ 
+ ENV PATH="/root/.cargo/bin:${PATH}"
+ 
+-RUN rustup install nightly-2026-04-04-x86_64-unknown-linux-musl
++# clippy and the bare-metal target are used by CI (clippy job, make build-now)
++RUN rustup toolchain install nightly-2026-04-04-x86_64-unknown-linux-musl \
++    --profile minimal --component clippy --target x86_64-unknown-none
+ # polibc pins its own toolchain (polibc/rust-toolchain.toml) and builds core with build-std
+ RUN rustup toolchain install nightly-2026-05-24-x86_64-unknown-linux-musl \
+     --profile minimal --component rust-src
+diff --git a/tests/hello-world.sh b/tests/hello-world.sh
+index 89991c7..7690441 100755
+--- a/tests/hello-world.sh
++++ b/tests/hello-world.sh
+@@ -24,6 +24,7 @@ fi
+ setsid make --no-print-directory emulate </dev/null >"$LOG" 2>&1 &
+ PID=$!
+ 
++# shellcheck disable=SC2317  # only called through the EXIT trap
+ cleanup() {
+     kill -TERM -- "-$PID" 2>/dev/null
+     wait "$PID" 2>/dev/null

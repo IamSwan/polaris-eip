@@ -1,0 +1,19 @@
+# Append to the root Cargo.toml (after [dependencies]). CI already passes
+# `-D warnings` to clippy, so default lints are errors; this only adds lints
+# that are off by default. No lint is disabled: the baseline could not be run
+# without the seL4 tree, so disable one here (with its reason) only if the first
+# CI run shows a false positive.
+
+[lints.rust]
+# Edition 2024 already warns; deny keeps it from being silenced by a crate-level allow.
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+# A panic in the root task hangs the whole system silently; leftovers must not merge.
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+# Opt-in, not enabled: src/thread.rs has three `unsafe` blocks/impls without a
+# `// SAFETY:` comment, so this fails CI until they are documented.
+# undocumented_unsafe_blocks = "warn"
