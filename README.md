@@ -27,11 +27,10 @@ Objective B has nothing due before end of January (license note, contributor doc
 
 ## Actions the team must take (not documents)
 
-1. Apply the CI workflow: follow [ci/APPLY.md](obj2-architecture/ci/APPLY.md) (copy `ci.yml`, apply `repo-changes.patch`, then set `CI` as the single required check on `master`). Check the GitHub plan first: branch protection on a private repo of a personal account needs GitHub Pro (free with the Student Developer Pack).
+1. Apply the CI workflow: follow [ci/APPLY.md](obj2-architecture/ci/APPLY.md) (copy `ci.yml`, apply `repo-changes.patch`, then set `CI` as the single required check on `master`). Check the GitHub plan first: branch protection on a private repo is a free feature on the near ForgeJo server, migration is currently in progress.
 2. Run the clippy baseline on the first CI run and fill the table in `06-code-quality.md`.
 3. Merge the long-lived doc branches (`docs/22-adr-0001-dev-environment`, `docs/redox-syscall-trace-boundary`) and copy the ADRs into `docs/content/adr/`.
 4. Set up the feed automation in `02-research-setup.md` and take the screenshots it lists.
-5. Hold the first internal presentation and record it; post the first community contribution.
-6. Measure the raw seL4 IPC round trip on a native Linux + KVM machine (the WSL machine lacks `pcid`) to replace the published figures.
-7. Export GitHub PR reviews into `07-code-review-log.md`, and the Discord history into the research log (no backdating).
-8. Open an issue for the seL4 17.0.0 / rust-sel4 6.0.0 upgrade (17.0.0 fixes an x86 IPC fastpath bug present in our 16.0.0).
+5. Measure the raw seL4 IPC round trip on a native Linux + KVM machine (the WSL machine lacks `pcid`) to replace the published figures.
+6. Export GitHub PR reviews into `07-code-review-log.md`, and the Discord history into the research log (no backdating).
+7. Open an issue for the seL4 17.0.0 / rust-sel4 6.0.0 upgrade (17.0.0 fixes an x86 IPC fastpath bug present in our 16.0.0).
